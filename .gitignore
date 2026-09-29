@@ -24,3 +24,4 @@ Thumbs.db
 
 # local launcher / preview logs (may contain connection strings)
 .freebuff/
+ngrok-demo-test*.log
