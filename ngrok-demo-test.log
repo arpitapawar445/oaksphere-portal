@@ -1,0 +1,19 @@
+
+  OAKsphere live demo via ngrok
+  ==================================================
+
+  [ok] API :4000 and Web :3000 are both up.
+
+  Opening tunnels (leave both ngrok windows open during the demo)...
+  Waiting for ngrok URLs (up to 40s)...
+   API_PUBLIC=https://percolate-defective-grumbly.ngrok-free.dev
+   [x] WEB tunnel never appeared - read its ngrok window for the error.
+
+   REQUIRED next step - point the site at the public API:
+     set NEXT_PUBLIC_API_URL=https://percolate-defective-grumbly.ngrok-free.dev/api/v1
+     then restart ONLY the Web window: stop it with Ctrl-C and run  npm run dev:web
+
+  Share the WEB_PUBLIC link. Viewers click past the ngrok warning page.
+  Laptop stays awake and plugged in; closing a window ends its tunnel.
+
+Press any key to continue . . . 

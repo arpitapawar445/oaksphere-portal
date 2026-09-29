@@ -1,0 +1,26 @@
+
+  OAKsphere live demo via ngrok (single tunnel - free plan)
+  ==================================================
+
+  [ok] API :4000 and Web :3000 are both up.
+
+  Clearing any stale tunnels...
+  Waiting for old tunnels to fully close...
+  Opening the single tunnel on the site :3000 ...
+  Waiting for the public URL (up to 40s)...
+ERROR: Input redirection is not supported, exiting the process immediately.
+  WEB_PUBLIC=https://percolate-defective-grumbly.ngrok-free.dev
+
+  Restarting the site so its API calls use the public URL...
+  The browser calls https://percolate-defective-grumbly.ngrok-free.dev/api/v1/* and Next.js forwards
+  each call to localhost:4000 - one tunnel serves everything.
+ERROR: Input redirection is not supported, exiting the process immediately.
+  Waiting for the restarted site to compile (up to 90s)...
+   [ok] site compiled locally
+  Checking the public URL end to end (skipping ngrok's visitor warning)...
+   [x] public API check failed - give the Web window 30s more, then reload.
+
+  Share the WEB_PUBLIC link from step 5. Viewers click past the warning page.
+  Laptop stays awake and plugged in; closing a window ends the demo.
+
+Press any key to continue . . . 
