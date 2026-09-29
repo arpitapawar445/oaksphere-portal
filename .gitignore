@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+.env
+.env.local
+.env.*.local
+
+apps/api/uploads/
+!apps/api/uploads/.gitkeep
+
+# mongodb-memory-server binary cache
+.mongodb-binaries/
+.cache/
+
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# local launcher / preview logs (may contain connection strings)
+.freebuff/

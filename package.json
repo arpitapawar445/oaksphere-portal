@@ -1,0 +1,24 @@
+{
+  "name": "oaksphere-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OAKsphere-functional recruitment portal: Next.js + NestJS + MongoDB",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w @oak/validators && npm run build -w @oak/api && npm run build -w @oak/web",
+    "build:validators": "npm run build -w @oak/validators",
+    "dev:api": "npm run start:dev -w @oak/api",
+    "dev:web": "npm run dev -w @oak/web",
+    "seed": "npm run seed -w @oak/api",
+    "db:check": "node scripts/db-check.mjs",
+    "db:set": "node scripts/db-set.mjs",
+    "test": "npm run build -w @oak/validators && npm run test -w @oak/api",
+    "typecheck": "npm run build -w @oak/validators && npm run typecheck -w @oak/api && npm run typecheck -w @oak/web"
+  }
+}

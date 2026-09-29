@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  OAKsphere design tokens — LOCKED (spec §7.1)
+ *  Navy + amber CTA + WhatsApp green, Sora display + Inter body.
+ *  Layout may change; these values may not.
+ * ─────────────────────────────────────────────────────────────
+ */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    --background: 100% 0 0; /* white */
+    --foreground: 18% 0.03 255; /* deep navy ink */
+    --card: 100% 0 0;
+
+    --primary: 27% 0.08 255; /* navy #0d2030 approx */
+    --primary-deep: 20% 0.06 258;
+    --primary-foreground: 98.5% 0 0;
+
+    --secondary: 96.5% 0.01 250;
+    --muted: 96.5% 0.01 250;
+    --muted-foreground: 50% 0.02 255;
+    --accent: 95% 0.03 230;
+
+    --cta: 70% 0.19 45; /* amber/Orange CTA */
+    --cta-hover: 78% 0.17 55; /* #EF9F27 tint */
+    --cta-foreground: 99% 0 0;
+
+    --ring: 70% 0.19 45;
+    --success: 65% 0.17 155;
+    --border: 92% 0.01 250;
+    --input: 92% 0.01 250;
+
+    --gradient-hero: linear-gradient(
+      135deg,
+      oklch(18% 0.06 255) 0%,
+      oklch(24% 0.08 250) 60%,
+      oklch(28% 0.1 240) 100%
+    );
+    --gradient-cta: linear-gradient(135deg, oklch(72% 0.18 50), oklch(66% 0.2 35));
+    --gradient-success: linear-gradient(135deg, oklch(70% 0.17 155), oklch(60% 0.18 160));
+
+    --shadow-soft: 0 2px 12px -4px oklch(18% 0.03 255 / 0.12);
+    --shadow-card: 0 10px 30px -18px oklch(18% 0.03 255 / 0.28);
+    --shadow-card-hover: 0 22px 45px -22px oklch(18% 0.03 255 / 0.34);
+    --shadow-elegant: 0 20px 60px -20px oklch(27% 0.08 255 / 0.5);
+    --shadow-cta: 0 14px 30px -10px oklch(70% 0.19 45 / 0.55);
+  }
+
+  * {
+    border-color: oklch(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Amber CTA — the single most important brand action */
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-cta px-6 py-3
+      font-semibold text-cta-foreground shadow-cta transition
+      hover:brightness-105 hover:shadow-lg active:translate-y-px
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3
+      font-semibold text-primary-foreground transition hover:bg-primary-deep
+      active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3
+      font-semibold text-white transition hover:bg-whatsapp-hover
+      active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card
+      px-6 py-3 font-semibold text-primary transition hover:border-primary/40
+      hover:bg-secondary active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .card-surface {
+    @apply rounded-xl border border-border bg-card shadow-soft transition
+      hover:-translate-y-1 hover:shadow-card-hover;
+  }
+}
+
+/* Prints cleanly for the "save this shortlist" use case */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
