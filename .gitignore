@@ -26,5 +26,6 @@ Thumbs.db
 .freebuff/
 ngrok-demo-test*.log
 goonline-test*.log
+*-run.log
 # cloudflared binary (55MB, download from GitHub releases instead)
 bin/
