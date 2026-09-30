@@ -22,7 +22,12 @@ const nextConfig = {
    */
   async rewrites() {
     const apiOrigin = process.env.API_INTERNAL_URL ?? 'http://localhost:4000';
-    return [{ source: '/api/v1/:path*', destination: `${apiOrigin}/api/v1/:path*` }];
+    return [
+      { source: '/api/v1/:path*', destination: `${apiOrigin}/api/v1/:path*` },
+      // Liveness probe (unversioned) — the site's reconnecting banner polls
+      // this; without it the banner shows behind a single-tunnel URL.
+      { source: '/healthz', destination: `${apiOrigin}/healthz` },
+    ];
   },
 };
 
